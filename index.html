@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Strategies Infographic</title>
+    <style>
+        /* TÙY CHỈNH NỀN TẢNG */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: transparent; 
+            font-family: 'Times New Roman', Times, serif; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Khung chứa ảnh mở rộng để xem rõ Infographic */
+        .infographic-container {
+            max-width: 1200px; /* Chiều rộng lớn để ảnh hiển thị chi tiết */
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Thanh chứa nút dịch */
+        .action-bar {
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Nút Dịch tinh tế */
+        .btn-translate {
+            background-color: #ffffff;
+            color: #0b2265; /* Màu xanh Navy */
+            border: 1px solid #0b2265;
+            padding: 8px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Times New Roman', Times, serif; 
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .btn-translate:hover {
+            background-color: rgba(11, 34, 101, 0.05);
+            color: #800000;
+            border-color: #800000;
+        }
+
+        .btn-translate svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Khối chứa ảnh */
+        .image-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Đổ bóng cho ảnh nhìn nổi bật hơn */
+            background-color: #ffffff;
+        }
+
+        /* Định dạng ảnh responsive */
+        .responsive-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-container">
+        
+        <div class="action-bar">
+            <button class="btn-translate" id="translateBtnImg">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c1.39-2.39 3.58-4.04 6.16-4.64-.69 1.14-1.26 2.36-1.68 3.64H6.62zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                <span>Translate / Dịch</span>
+            </button>
+        </div>
+
+        <div class="image-wrapper">
+            <img id="img-en" src="hình b/ChatGPT Image Jun 20, 2026, 02_57_24 PM.png" alt="Learning Strategies - English" class="responsive-img">
+            
+            <img id="img-vi" src="hình b/ChatGPT Image Jun 20, 2026, 02_59_16 PM.png" alt="Chiến lược học tập - Vietnamese" class="responsive-img" style="display: none;">
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const translateBtn = document.getElementById('translateBtnImg');
+            const imgEn = document.getElementById('img-en');
+            const imgVi = document.getElementById('img-vi');
+            
+            let isVietnamese = false;
+
+            translateBtn.addEventListener('click', function() {
+                isVietnamese = !isVietnamese;
+                
+                if (isVietnamese) {
+                    // Chuyển sang ảnh Tiếng Việt
+                    imgEn.style.display = 'none';
+                    imgVi.style.display = 'block';
+                } else {
+                    // Trở về ảnh Tiếng Anh
+                    imgVi.style.display = 'none';
+                    imgEn.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
